@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sarita Suryabhan Pawar | Portfolio</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --dark: #0f172a;
+      --light: #f8fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero {
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #334155;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero button {
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .hero button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.3);
+    }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .education p {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero">
+      <h1>Dr. Sarita Suryabhan Pawar</h1>
+      <h2>Pharmaceutical Chemistry | Pharmaceutical Sciences</h2>
+      <button onclick="scrollToSection()">View Profile</button>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="card">
+      <h3>About Me</h3>
+      <p>
+        I am an <strong>Educationist</strong> with over <strong>21 years of academic and administrative experience</strong> 
+        in the field of Pharmaceutical Sciences. Currently, I serve as the <strong>Dean, School of Pharmaceutical Sciences</strong>, 
+        Sanjivani University, where I actively contribute to academic leadership, curriculum development, research mentoring, 
+        and quality assurance in pharmaceutical education.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card education">
+      <h3>Education</h3>
+      <p><strong>M. Pharmacy</strong> – Pharmaceutical Chemistry</p>
+      <p><strong>PhD</strong> – Pharmaceutical Sciences</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3>Professional Details</h3>
+      <p><strong>Profession:</strong> Educationist</p>
+      <p><strong>Current Designation:</strong> Dean, School of Pharmaceutical Sciences, Sanjivani University</p>
+      <p><strong>Total Work Experience:</strong> 21 Years</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3>Achievements</h3>
+      <p>🏅 Gold Medalist – University of Pune (Graduation)</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3>Areas of Expertise</h3>
+      <ul style="margin-left:1.2rem; line-height:1.8; font-size:1.05rem;">
+        <li>Pharmaceutical Analysis</li>
+        <li>Impurity Profiling</li>
+        <li>Synthesis and Evaluation of Small Heterocyclic Molecules of Biological Interest</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Dr. Sarita Suryabhan Pawar
+  </footer>
+
+  <script>
+    function scrollToSection() {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    }
+
+    const cards = document.querySelectorAll('.card');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+
+</body>
+</html>
